@@ -4,7 +4,13 @@ Phasmoor connects you through your own VLESS + Reality server, optionally on to 
 leak test that proves the connection is safe. One command sets up the server; a desktop app with a top-bar icon
 does the rest. No config files to edit.
 
-![states](desktop/src-tauri/icons/tray-on.png)
+![Phasmoor desktop: connected in Anonymous mode, exit in Amsterdam, leak test passed](docs/screenshot.png)
+
+<sub>IP addresses are masked in this screenshot.</sub>
+
+The ghost in the top bar shows the state at a glance: off, connecting, connected, blocked (traffic stopped, nothing leaks).
+
+![Tray icon states: off, connecting, connected, blocked](docs/tray-states.png)
 
 ## What you get
 
