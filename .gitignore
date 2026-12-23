@@ -1,0 +1,10 @@
+/spike/results/
+*.pcap
+secrets.env
+/target/
+/desktop/node_modules/
+/desktop/dist/
+/vendor/
+/desktop/src-tauri/gen/
+__pycache__/
+*.pyc

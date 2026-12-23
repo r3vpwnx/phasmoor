@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Phasmoor",
+  "version": "0.1.0",
+  "identifier": "org.phasmoor.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Phasmoor",
+        "width": 1040,
+        "height": 880,
+        "minWidth": 900,
+        "minHeight": 700
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["deb"],
+    "category": "Utility",
+    "shortDescription": "VLESS + Reality + Tor, made easy",
+    "longDescription": "Phasmoor connects through your own VLESS + Reality server, optionally on to Tor, with a kill switch and a built-in leak test.",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/icon.png"],
+    "linux": {
+      "deb": {
+        "depends": ["polkitd | policykit-1", "nftables"],
+        "files": {
+          "/usr/lib/phasmoor/phasmoor-helper": "../../target/release/phasmoor-helper",
+          "/usr/lib/phasmoor/sing-box": "../../vendor/sing-box",
+          "/usr/lib/systemd/system/phasmoor-helper.service": "../../packaging/phasmoor-helper.service",
+          "/usr/share/polkit-1/actions/org.phasmoor.policy": "../../packaging/org.phasmoor.policy"
+        },
+        "postInstallScript": "../../packaging/postinst.sh",
+        "preRemoveScript": "../../packaging/prerm.sh"
+      }
+    }
+  }
+}

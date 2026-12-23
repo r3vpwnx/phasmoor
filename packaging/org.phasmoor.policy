@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Phasmoor</vendor>
+  <action id="org.phasmoor.manage">
+    <description>Connect, disconnect and check the Phasmoor tunnel</description>
+    <message>Phasmoor needs permission to manage the tunnel and kill switch</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+  </action>
+  <action id="org.phasmoor.manage-other">
+    <description>Change a Phasmoor tunnel that another user started</description>
+    <message>Another user's Phasmoor tunnel is active. Administrator authentication is required to change it</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+</policyconfig>
